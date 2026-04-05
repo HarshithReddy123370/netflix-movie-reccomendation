@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexFlix | Movie Recommendations</title>
+    <!-- Google Fonts for Modern Typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <!-- Overlay Background -->
+    <div class="bg-overlay"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">Nex<span>Flix</span></div>
+        <div class="nav-links">
+            <a href="#">Home</a>
+            <a href="#">TV Shows</a>
+            <a href="#">Movies</a>
+            <a href="#">Categories</a>
+            <a href="#">My List</a>
+        </div>
+
+    </nav>
+
+    <!-- Main Container -->
+    <main class="container">
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>Discover Your Next Favorite Movie</h1>
+            <p>Select a category, and our AI will recommend what to watch next.</p>
+            
+            <!-- Category Selector -->
+            <div class="category-wrapper">
+                <div class="category-filters" id="category-filters">
+                    <button type="button" class="category-btn active" data-category="All">All Categories</button>
+                    <button type="button" class="category-btn" data-category="Action">Action</button>
+                    <button type="button" class="category-btn" data-category="Comedy">Comedy</button>
+                    <button type="button" class="category-btn" data-category="Sci-Fi">Sci-Fi</button>
+                    <button type="button" class="category-btn" data-category="Horror">Horror</button>
+                    <button type="button" class="category-btn" data-category="Romance">Romance</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Loading Spinner -->
+        <div class="loader-container" id="loader">
+            <div class="spinner"></div>
+            <p>Gathering titles...</p>
+        </div>
+
+        <!-- Results Section -->
+        <section class="results-section hidden" id="results-section">
+            <h2 id="results-title">Recommended for you</h2>
+            <div class="movies-grid" id="movies-grid">
+                <!-- Movie Cards will be dynamically injected here -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 NexFlix AI Project. All rights reserved.</p>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
